@@ -224,4 +224,23 @@ Azure RBAC Assignments (Tenant Root Group Scope):
 
 Enterprise Administrator or Owner role: Required for subscription creation and management group assignment. 
 
+
+
+QA
+
+Does this apply to Option 2?
+
+Is this only if option 1 is selected?
+
+What is this configured on? If the subscription is deleted daily. Would anything be retained? How does this affect cost?
+
+Where will the logs be hosted? Again, if this is deleted daily what is the importance of logs, where are they being stored, who is looking at these logs, how are they looking at these logs?
+
+
+
+If option 2 is used how will permissions be restricted, would RBAC assignments be inherited? Is there a way to prevent the inheritance? If so, how would it affect any MS services, if any?
+
+If the understating is that resources will not be persistent. How would we handle exceptions?
+
+
  
