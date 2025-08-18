@@ -1,0 +1,95 @@
+Azure Test Subscription Deployment Proposal
+
+Executive Summary
+This proposal outlines the deployment of a new Azure test subscription using Infrastructure as Code (Terraform) to establish a secure, governed, and monitored testing environment for our organization (GDMS).
+
+Project Objectives
+- Deploy a dedicated test subscription with proper governance
+- Implement security controls and monitoring
+- Establish Infrastructure as Code practices
+- Create isolated testing environment
+
+Tasks and Implementation Plan
+
+Phase 1: Infrastructure Deployment
+
+1. Subscription Creation:
+   - Create new subscription "TEST01" under MCA billing (Option 1)
+   - Assign to Test-mg under TenantPolicy-mg
+   - Create a new subscription "TEST01" under Developement-mg (Option 2), this will inherit the existing dev-mg policy 
+
+2. Security & Governance Setup:
+   - Deploy custom RBAC roles (VM Operator, Storage Reader, etc.)
+   - Assign built-in roles (Virtual Machine Contributor)
+   - Implement Azure Policy for environment tagging
+
+3. Logging Infrastructure:
+   - Deploy Log Analytics workspace (law-test)
+   - Configure 30-day retention policy
+   - Set up centralized logging resource group
+
+Phase 2: Validation & Documentation
+
+1. Testing & Validation
+   - Verify RBAC assignments
+   - Test policy enforcement
+   - Validate logging functionality
+
+2. Documentation
+   - Document test-subscription usage
+
+Benefits
+
+Business, Technical Benefits:
+
+- Cost Control: Isolated billing and resource management
+- Risk Mitigation: Separate test environment prevents production impact
+- Compliance: Automated governance through Azure Policy
+- Scalability: Reusable IaC templates for future subscriptions
+- Standardization: Consistent deployment patterns
+- Monitoring: Centralized logging with Log Analytics
+- Security: Principle of least privilege through custom RBAC
+- Automation: Reduced manual configuration errors
+
+Risk Assessment
+
+Identified High Risks:
+
+- Billing Impact: Uncontrolled resource deployment
+- Security Exposure: Excessive permissions
+- Policy Conflicts: Inherited dev-mg policies may conflict with test-specific requirements
+- Cross-Environment Data Leakage: Test data accidentally accessing production resources
+- Service Principal Compromise: Over-privileged automation account exposure
+- Management Group Hierarchy Changes: Upstream policy modifications affecting test environment
+
+
+Required Service Account Permissions
+
+Service Principal: `sp-terraform-test-deployment`
+
+Azure AD Permissions
+
+Application.ReadWrite.All
+Directory.Read.All
+Group.ReadWrite.All
+
+
+Azure RBAC Assignments (Tenant Root Group Scope):
+
+Enterprise Administrator or Owner role                          # For subscription creation and management group assignment
+User Access Administrator       # For RBAC role assignments
+Policy Contributor             # For Azure Policy deployment
+Log Analytics Contributor      # For logging infrastructure
+
+
+Specific Permissions Required:
+
+Microsoft.Subscription/subscriptions/write
+Microsoft.Management/managementGroups/write
+Microsoft.Management/managementGroups/subscriptions/write
+Microsoft.Authorization/roleDefinitions/write
+Microsoft.Authorization/roleAssignments/write
+Microsoft.Authorization/policyDefinitions/write
+Microsoft.Authorization/policyAssignments/write
+Microsoft.Resources/subscriptions/resourceGroups/write
+Microsoft.OperationalInsights/workspaces/write
