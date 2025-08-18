@@ -93,3 +93,135 @@ Microsoft.Authorization/policyDefinitions/write
 Microsoft.Authorization/policyAssignments/write
 Microsoft.Resources/subscriptions/resourceGroups/write
 Microsoft.OperationalInsights/workspaces/write
+
+
+==========
+==========
+==========
+
+
+
+
+Azure Test Subscription Deployment Proposal 
+
+  
+
+ 
+
+        This proposal outlines the deployment of a new Azure test subscription using Infrastructure as Code (Terraform) to establish a secure, governed, and monitored testing environment for our organization (GDMS). 
+
+  
+
+ 
+
+Project Objectives: 
+
+Deploy a dedicated test subscription with proper governance 
+
+Implement security controls and monitoring 
+
+Establish Infrastructure as Code practices 
+
+Create isolated testing environment 
+
+  
+
+ 
+
+Tasks and Implementation Plan Outlined in Two (2) Phases Below: 
+
+Phase 1: Infrastructure Deployment 
+
+1. Subscription Creation: 
+
+   Create a New Subscription "TEST01" under MCA billing, assigned to mg-Test under mg-TenantPolicy (Option 1) 
+
+      Create a new subscription "TEST01" under mg-Development (Option 2), this will inherit the existing mg-Development policy.  
+
+  
+
+2. Security & Governance Setup: 
+
+   Deploy custom RBAC roles, e.g. (VM Operator, Storage Reader, etc.) 
+
+   Assign built-in roles, e.g. (Virtual Machine Contributor) 
+
+   Implement Azure Policy, e.g. Environment tagging 
+
+  
+
+3. Logging Infrastructure: 
+
+   Deploy Log Analytics workspace (law-test) 
+
+   Configure 30-day retention policy 
+
+   Set up centralized logging resource group 
+
+  
+
+ 
+
+Phase 2: Deployment Validation 
+
+Testing & Validation: 
+
+   Verify RBAC assignments 
+
+   Test policy enforcement 
+
+   Validate logging functionality 
+
+   
+
+ 
+
+Benefits Associated with the Test Subscription Deployment 
+
+  
+
+Risk Mitigation: Separate test environment prevents production impact 
+
+Compliance: Automated test governance through Azure Policy 
+
+Scalability: Reusable IaC templates for future subscriptions 
+
+Standardization: Consistent deployment patterns 
+
+Monitoring: Centralized logging with Log Analytics 
+
+Security: Principle of least privilege through custom RBAC  
+
+ 
+
+Risk Assessment Associated with the Test Subscription Deployment 
+
+  
+
+Billing Impact: Uncontrolled resource deployment 
+
+Security Exposure: Excessive permissions 
+
+Policy Conflicts: Inherited mg- policies may conflict with test-specific requirements 
+
+Service Principal Compromise: Over-privileged automation account exposure 
+
+Management Group Hierarchy Changes: Upstream policy modifications affecting test environment 
+
+  
+
+  
+
+ 
+
+Required Account Permissions 
+
+  
+
+Azure RBAC Assignments (Tenant Root Group Scope): 
+
+  
+
+Enterprise Administrator or Owner role: Required for subscription creation and management group assignment. 
+
+ 
