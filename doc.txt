@@ -134,9 +134,11 @@ Phase 1: Infrastructure Deployment
 
 1. Subscription Creation: 
 
-   Create a New Subscription "TEST01" under MCA billing, assigned to mg-Test under mg-TenantPolicy (Option 1) 
+Create a new dynamic Subscription "TEST01" under MCA billing, assigned to mg-Test under mg-TenantPolicy (Option 1) 
 
-      Create a new subscription "TEST01" under mg-Development (Option 2), this will inherit the existing mg-Development policy.  
+Create a new dynamic subscription "TEST01" under mg-Development (Option 2), this will inherit the existing mg-Development policy.  
+
+Create a new static subscription “TEST01” under the mg-Development management group (Option 3), with an automation to reset the subscription (destroy all resources and revert the subscription to the original configuration). 
 
   
 
