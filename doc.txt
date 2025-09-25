@@ -121,3 +121,7 @@ Enterprise Administrator or Owner role: Required for subscription creation and m
 - Core stuff (networking, logging, security) stays permanent
 - Test resources get deleted regularly unless tagged as exceptions
 - People can request to keep specific resources when needed
+
+
+
+i have a task to work on a sandbox subscription, however the subscription including the peering connection, However i need to come up with a could code template which contains vnet, nsg udr, conributor rbac also in arizonal or virginal region and also a policy to deny anyone to destroy the vnet, nsg, subnet or udl securiy componenet on the sandbox subscription
