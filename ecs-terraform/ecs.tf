@@ -1,10 +1,14 @@
 resource "aws_ecs_cluster" "cluster" {
   name = "web-app"
+
+  tags = local.common_tags
 }
 
 resource "aws_cloudwatch_log_group" "ecs_log_group" {
   name              = "/ecs/frontend/"
   retention_in_days = 7
+
+  tags = local.common_tags
 }
 
 resource "aws_ecs_task_definition" "task" {
@@ -44,58 +48,30 @@ resource "aws_ecs_task_definition" "task" {
   requires_compatibilities = ["FARGATE"]
   cpu                      = "1024"
   memory                   = "3072"
+
+  tags = local.common_tags
 }
 
-resource "aws_security_group" "alb_sg" {
-  name        = "alb-sg"
-  description = "Allow HTTP/HTTPS traffic for the ALB"
-  vpc_id      = "vpc-29f0c052" 
-
-  ingress {
-    from_port   = 80
-    to_port     = 80
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
-  ingress {
-    from_port   = 443
-    to_port     = 443
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
-  egress {
-    from_port   = 0
-    to_port     = 0
-    protocol    = "-1"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
-  tags = {
-    Name = "alb-sg"
-  }
-}
 
 resource "aws_lb" "alb" {
   name               = "web-app-alb"
   internal           = false
   load_balancer_type = "application"
   security_groups    = [aws_security_group.alb_sg.id]
-  subnets            = ["subnet-3a4cc635", "subnet-ba203d85"]
+  subnets            = ["subnet-0fa8eeb252d5810d0", "subnet-09daf4b5e30ceec8e"]
 
   enable_deletion_protection = false
 
-  tags = {
+  tags = merge(local.common_tags, {
     Name = "web-app-alb"
-  }
+  })
 }
 
 resource "aws_lb_target_group" "tg" {
   name        = "web-app-tg"
   port        = 80
   protocol    = "HTTP"
-  vpc_id      = "vpc-29f0c052" 
+  vpc_id      = "vpc-03a4f3cb03b993857"
   target_type = "ip"
 
   health_check {
@@ -107,9 +83,9 @@ resource "aws_lb_target_group" "tg" {
     matcher             = "200"
   }
 
-  tags = {
+  tags = merge(local.common_tags, {
     Name = "web-app-tg"
-  }
+  })
 }
 
 resource "aws_lb_listener" "http_listener" {
@@ -121,6 +97,8 @@ resource "aws_lb_listener" "http_listener" {
     type             = "forward"
     target_group_arn = aws_lb_target_group.tg.arn
   }
+
+  tags = local.common_tags
 }
 
 resource "aws_ecs_service" "service" {
@@ -131,19 +109,21 @@ resource "aws_ecs_service" "service" {
   launch_type     = "FARGATE"
 
   network_configuration {
-    subnets          = ["subnet-3a4cc635", "subnet-ba203d85"] 
+    subnets          = ["subnet-0fa8eeb252d5810d0", "subnet-09daf4b5e30ceec8e"]
     security_groups  = [aws_security_group.ecs_service_sg.id]
     assign_public_ip = true
   }
 
   load_balancer {
     target_group_arn = aws_lb_target_group.tg.arn
-    container_name   = "frontend" 
-    container_port   = 80         
+    container_name   = "frontend"
+    container_port   = 80
   }
 
   depends_on = [
     aws_iam_policy_attachment.ecs_task_execution_attachment,
     aws_lb_listener.http_listener
   ]
+
+  tags = local.common_tags
 }
