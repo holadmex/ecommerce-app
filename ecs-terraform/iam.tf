@@ -13,6 +13,8 @@ resource "aws_iam_role" "ecs_task_execution_role" {
       }
     ]
   })
+
+  tags = local.common_tags
 }
 
 resource "aws_iam_policy_attachment" "ecs_task_execution_attachment" {

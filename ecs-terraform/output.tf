@@ -1,6 +1,11 @@
 output "ecr_repository_url" {
-  value       = aws_ecr_repository.ecr.repository_url
-  description = "The URL of the ECR repository"
+  value       = aws_ecr_repository.ecr_frontend.repository_url
+  description = "The URL of the frontend ECR repository"
+}
+
+output "ecr_backend_repository_url" {
+  value       = aws_ecr_repository.ecr_backend.repository_url
+  description = "The URL of the backend ECR repository"
 }
 
 output "ecs_cluster_name" {
